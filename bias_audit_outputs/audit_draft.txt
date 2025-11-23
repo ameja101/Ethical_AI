@@ -1,0 +1,19 @@
+Dataset bias audit (automatic draft)
+
+This audit examined 6753 records from 'credibly-accused-clergymembers.csv' focusing on racial disparities in model
+predictions. We partitioned results by protected attribute 'race' and computed confusion-matrix-based
+metrics (TPR, FPR, FNR). The reference group used for disparity calculations is 'Archdiocese of Los Angeles'.
+
+Key findings:
+- Groups with elevated false positive rates (FPR) will indicate they are more likely to be incorrectly labeled high-risk.
+- The largest observed FPR difference vs. reference group is 0.000.
+- TPR and FNR disparities reveal under/over-detection trends for certain groups. See saved table 'bias_audit_outputs/group_metrics.csv'.
+
+Remediation steps recommended:
+1) Reweighting or resampling: adjust training data to reduce sampling bias and equalize error rates across groups.
+2) Threshold adjustment: calibrate decision thresholds per group to reduce FPR disparities while tracking overall fairness tradeoffs.
+3) Post-processing fairness algorithms: apply methods (e.g., equalized odds post-processing) to correct predicted labels.
+4) Data collection: collect more representative data for under-represented groups, and perform feature review to remove proxies of sensitive attributes.
+5) Human-in-the-loop: flag high-risk cases for human review, especially where model uncertainty is high.
+
+This audit provides initial quantitative evidence of disparities; organizations should follow with stakeholder review, legal assessment, and iterative remediation.
